@@ -1,0 +1,14 @@
+[Unit]
+Description=AS7343 -> CoAP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/codigosNodo
+ExecStart=/home/pi/tfg/venv/bin/python -u as7343_coap.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

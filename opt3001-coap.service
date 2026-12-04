@@ -1,0 +1,14 @@
+[Unit]
+Description=OPT3001 -> CoAP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/codigosNodo
+ExecStart=/home/pi/tfg/venv/bin/python -u opt3001_coap.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
