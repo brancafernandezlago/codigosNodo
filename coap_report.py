@@ -56,7 +56,13 @@ def message(eui_hex, sensor, vars):
 
 
 async def send(coap_uri, eui_hex, sensor, vars):
-    """Build and PUT a Tier-1 report; prints the outcome, never raises."""
+    """Build and PUT a Tier-1 report; prints the outcome, never raises.
+
+    The CoAP context is closed in `finally` after every send, whether it
+    worked or not: otherwise each send leaves a UDP socket open and, after
+    many sends, the process runs out of file descriptors and stops sending.
+    """
+    protocol = None
     try:
         protocol = await aiocoap.Context.create_client_context()
         request = aiocoap.Message(
@@ -69,3 +75,6 @@ async def send(coap_uri, eui_hex, sensor, vars):
         print(f"CoAP response: {response.code}")
     except Exception as e:
         print(f"CoAP send failed: {e}")
+    finally:
+        if protocol is not None:
+            await protocol.shutdown()
